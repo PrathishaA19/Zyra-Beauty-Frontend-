@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eye&Lip care - Zyra Beauty</title>
+  <link rel="stylesheet" href="skin.css">
+  <script src="https://kit.fontawesome.com/4b5085b38d.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+</head>
+<body>
+    <header>
+    <!-- Logo -->
+    <div class="logo">
+      <img src="bee.jpg" alt="Logo">
+    </div>
+
+    <div class="search">
+  <input id="searchInput" type="text" placeholder="Search for Products, Brands and More">
+  <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+  <div id="searchDropdown" class="dropdown">
+    <p>Perfumes</p>
+    <p>Hairoil</p>
+    <p>Compact</p>
+    <p>Eyeliner</p>
+  </div>
+</div>
+<!-- Actions -->
+    <div class="actions">
+      <a href="login.html"><i class="fa fa-user"></i><span>Login</span></a>
+      <a href="cart.html"><i class="fa fa-shopping-cart"></i><span>Cart</span></a>
+    </div>
+  </header>
+  <script src="script.js"></script>
+  <section class="he">
+    <h1>Eye&Lip Care Collection</h1>
+  </section>
+
+  <main class="grid-container">
+    <div class="product-card">
+      <img src="eye1.jpeg" alt="Moisturizer">
+      <h3>Eye Cream</h3>
+      <p class="price">₹199</p>
+      <button onclick="addToCart('Eye Cream', 199, 'eye1.jpeg')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="eye2.jpeg" alt="Face Wash">
+      <h3>Dark Circle Treatment</h3>
+      <p class="price">₹299</p>
+      <button onclick="addToCart('Dark Circle Treatment', 299, 'eye2.jpeg')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="eye3.jpeg" alt="Toner">
+      <h3>Lip Balm</h3>
+      <p class="price">₹90</p>
+      <button onclick="addToCart('Lip Balm', 90, 'eye3.jpeg')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="eye4.jpeg" alt="Toner">
+      <h3>Lip Scrub</h3>
+      <p class="price">₹150</p>
+      <button onclick="addToCart('Lip Scrub', 150, 'eye4.jpeg')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="eye5.jpeg" alt="Toner">
+      <h3>Lip Mask</h3>
+      <p class="price">₹35</p>
+      <button onclick="addToCart('Lip Mask', 35, 'eye5.jpeg')">Add to Cart</button>
+    </div>
+    
+    
+
+    <!-- Repeat for 10 products -->
+  </main>
+
+  <script>
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price, image });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(name + " added to cart!");
+    }
+  </script>
+
+</body>
+</html>

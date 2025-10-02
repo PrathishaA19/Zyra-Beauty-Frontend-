@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="cart.css">
+  <script src="https://kit.fontawesome.com/4b5085b38d.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+  <header>
+    <!-- Logo -->
+    <div class="logo">
+      <img src="bee.jpg" alt="Logo">
+    </div>
+
+    <div class="search">
+  <input id="searchInput" type="text" placeholder="Search for Products, Brands and More">
+  <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+  <div id="searchDropdown" class="dropdown">
+    <p>Sunscreen</p>
+    <p>Eye cream</p>
+    <p>Serum</p>
+    <p>Eyeliner</p>
+  </div>
+</div>
+<!-- Actions -->
+    <div class="actions">
+      <a href="login.html"><i class="fa fa-user"></i><span>Login</span></a>
+      <a href="cart.html"><i class="fa fa-shopping-cart"></i><span>Cart</span></a>
+    </div>
+  </header>
+  <script src="script.js"></script>
+  <section class="shop">
+    <h1>Your Shopping Cart</h1>
+  </section>
+
+  <main id="cart-container" class="cart-container"></main>
+
+  <div id="order-section" class="order-section" style="display:none;">
+    <button onclick="placeOrder()" class="place-order-btn">Place Order</button>
+  </div>
+
+  <script>
+    function loadCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let container = document.getElementById("cart-container");
+      let orderSection = document.getElementById("order-section");
+
+      if (cart.length === 0) {
+        container.innerHTML = "<p>Your cart is empty.</p>";
+        orderSection.style.display = "none";
+        return;
+      }
+
+      orderSection.style.display = "block"; // show place order button
+
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}" />
+          <div>
+            <h3>${item.name}</h3>
+            <p>₹${item.price}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function placeOrder() {
+      alert("✅ Order Placed Successfully!");
+      localStorage.removeItem("cart"); // clear cart after order
+      window.location.reload(); // refresh page
+    }
+
+    loadCart();
+  </script>
+  
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beauty Tools&Accessories - Zyra Beauty</title>
+  <link rel="stylesheet" href="skin.css">
+  <script src="https://kit.fontawesome.com/4b5085b38d.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+</head>
+<body>
+    <header>
+    <!-- Logo -->
+    <div class="logo">
+      <img src="bee.jpg" alt="Logo">
+    </div>
+
+    <div class="search">
+  <input id="searchInput" type="text" placeholder="Search for Products, Brands and More">
+  <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+  <div id="searchDropdown" class="dropdown">
+    <p>Eyeliner</p>
+    <p>Lipstick</p>
+    <p>LipBalm</p>
+    <p>Hairoil</p>
+  </div>
+</div>
+<!-- Actions -->
+    <div class="actions">
+      <a href="login.html"><i class="fa fa-user"></i><span>Login</span></a>
+      <a href="cart.html"><i class="fa fa-shopping-cart"></i><span>Cart</span></a>
+    </div>
+  </header>
+  <script src="script.js"></script>
+  <section class="he">
+    <h1>Beauty Tools&Accessories Collection</h1>
+  </section>
+
+  <main class="grid-container">
+    <div class="product-card">
+      <img src="make1.jpeg" alt="Moisturizer">
+      <h3>Makeup Brushes</h3>
+      <p class="price">₹1499</p>
+      <button onclick="addToCart('Makeup Brushes', 1499, 'make1.jpeg')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="make2.jpeg" alt="Face Wash">
+      <h3>Makeup Sponges</h3>
+      <p class="price">₹299</p>
+      <button onclick="addToCart('Makeup Sponges', 299, 'make2.jpeg')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="make3.jpeg" alt="Toner">
+      <h3>Makeup Applicators</h3>
+      <p class="price">₹750</p>
+      <button onclick="addToCart('Makeup Applicators', 750, 'make3.jpeg')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="make4.jpeg" alt="Toner">
+      <h3>Hair Brush</h3>
+      <p class="price">₹150</p>
+      <button onclick="addToCart('Hair Brush', 150, 'make4.jpeg')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="make5.jpeg" alt="Toner">
+      <h3>Hair Clips</h3>
+      <p class="price">₹50</p>
+      <button onclick="addToCart('Hair Clips', 50, 'make5.jpeg')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="make6.jpeg" alt="Toner">
+      <h3>Hair Scrunchies</h3>
+      <p class="price">₹50</p>
+      <button onclick="addToCart('Hair Scrunchies', 50, 'make6.jpeg')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="make7.jpeg" alt="Toner">
+      <h3>Hair Dryer</h3>
+      <p class="price">₹350</p>
+      <button onclick="addToCart('Hair Dryer', 350, 'make7.jpeg')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="make8.jpeg" alt="Toner">
+      <h3>Hair Straightener</h3>
+      <p class="price">₹370</p>
+      <button onclick="addToCart('Hair Straightener', 370, 'make8.jpeg')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="make9.jpeg" alt="Toner">
+      <h3>Hair Curler</h3>
+      <p class="price">₹450</p>
+      <button onclick="addToCart('Hair Curler', 450, 'make9.jpeg')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="make10.jpeg" alt="Toner">
+      <h3>Tweezers</h3>
+      <p class="price">₹240</p>
+      <button onclick="addToCart('Tweezers', 240, 'make10.jpeg')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="make11.jpeg" alt="Toner">
+      <h3>Eyelash Curlers</h3>
+      <p class="price">₹450</p>
+      <button onclick="addToCart('Eyelash Curlers', 450, 'make11.jpeg')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="make12.jpeg" alt="Toner">
+      <h3>Manicure&Pedicure</h3>
+      <p class="price">₹470</p>
+      <button onclick="addToCart('Manicure&Pedicure', 470, 'make12.jpeg')">Add to Cart</button>
+    </div>
+    
+    <!-- Repeat for 10 products -->
+  </main>
+
+  <script>
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price, image });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(name + " added to cart!");
+    }
+  </script>
+
+</body>
+</html>

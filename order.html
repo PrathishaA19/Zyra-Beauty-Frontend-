@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders</title>
+  <link rel="stylesheet" href="cart.css">
+  <script src="https://kit.fontawesome.com/4b5085b38d.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+  <header>
+    <!-- Logo -->
+    <div class="logo">
+      <img src="bee.jpg" alt="Logo">
+    </div>
+
+    <div class="search">
+  <input id="searchInput" type="text" placeholder="Search for Products, Brands and More">
+  <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+  <div id="searchDropdown" class="dropdown">
+    <p>Perfumes</p>
+    <p>Eyeliner</p>
+    <p>Lipstick</p>
+    <p>Oil</p>
+  </div>
+</div>
+<!-- Actions -->
+    <div class="actions">
+      <a href="login.html"><i class="fa fa-user"></i><span>Login</span></a>
+      <a href="cart.html"><i class="fa fa-shopping-cart"></i><span>Cart</span></a>
+    </div>
+  </header>
+  <script src="script.js"></script>
+<nav class="navbar">
+  <a href="cart.html">
+    🛒 <span class="desktop-only">Cart</span>
+  </a>
+  <a href="order.html">
+    📦 <span class="desktop-only">Orders</span>
+  </a>
+</nav>
+<section class="shop">
+  <h2>Your Orders</h2>
+  </section>
+<div id="orders-list"></div>
+
+
+<script>
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let ordersContainer = document.getElementById("orders-list");
+
+if(orders.length === 0){
+  ordersContainer.innerHTML = "<p>No orders yet.</p>";
+} else {
+  orders.forEach(item => {
+    let div = document.createElement("div");
+    div.classList.add("order-item");
+    div.style.border = "1px solid #ccc";
+    div.style.margin = "10px 0";
+    div.style.padding = "10px";
+    div.innerHTML = `
+      <img src="${item.img}" width="80" style="border-radius:8px;">
+      <h3>${item.name}</h3>
+      <p>₹${item.price}</p>
+      <p style="color:green;">Order Confirmed ✅</p>
+    `;
+    ordersContainer.appendChild(div);
+  });
+}
+</script>
+
+
+
+</body>
+</html>
